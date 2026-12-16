@@ -1,0 +1,14 @@
+node_modules/
+.next/
+out/
+.env
+.env.local
+.env.*.local
+*.log
+.DS_Store
+data/goldenleaf_store.json
+assets/incoming-drive-photos/
+assets/blob-upload-manifest.json
+.vercel
+.env*
+!.env.example
