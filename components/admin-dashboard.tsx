@@ -37,6 +37,7 @@ import {
   RotateCcw,
   MessageCircle,
 } from 'lucide-react';
+import InventorySpreadsheetPanel from './inventory-spreadsheet-panel';
 import type { AdminProduct, StockMovementRecord, CatalogueShare } from '@/lib/product-service';
 
 interface DashboardStats {
@@ -91,6 +92,7 @@ export default function AdminDashboard({
 
   // Download/export modal state
   const [exportModalOpen, setExportModalOpen] = useState(false);
+  const [excelManagerOpen, setExcelManagerOpen] = useState(false);
   const [exportScope, setExportScope] = useState<'filtered' | 'all'>('filtered');
   const [exporting, setExporting] = useState<'pdf' | 'xlsx' | 'docx' | null>(null);
   const [exportError, setExportError] = useState('');
@@ -608,7 +610,7 @@ export default function AdminDashboard({
       <header className="admin-topbar">
         <div className="admin-topbar-brand">
           <Image
-            src="/golden-leaf-logo.png"
+            src="/golden-leaf-logo-fast.webp" unoptimized
             width={100}
             height={48}
             alt="Golden Leaf Logo"
@@ -652,6 +654,7 @@ export default function AdminDashboard({
             <h1>Product Catalogue</h1>
           </div>
           <div className="admin-header-actions">
+            <button type="button" onClick={() => setExcelManagerOpen(true)} className="button button-dark" title="Bulk import, export and templates"><FileSpreadsheet size={15} /><span>Excel Import / Export</span></button>
             <button onClick={openExportModal} className="button button-outline" title="Download current or all admin products">
               <Download size={14} />
               <span>Download Products</span>
@@ -1730,6 +1733,12 @@ export default function AdminDashboard({
         </div>
       )}
 
+      {excelManagerOpen && <InventorySpreadsheetPanel total={products.length} filteredIds={filteredProducts.map(p => p.id)} onRefresh={refreshData} onClose={() => setExcelManagerOpen(false)} />}
+      {exportModalOpen && <div className="admin-modal-overlay"><section className="admin-modal" role="dialog" aria-modal="true" aria-label="Download products" style={{maxWidth: 540}}>
+        <div className="admin-modal-head"><h2>Download Products</h2><button type="button" className="icon-btn" disabled={!!exporting} onClick={() => setExportModalOpen(false)} aria-label="Close"><X size={18} /></button></div>
+        <div className="admin-modal-body"><div className="admin-form-field"><label htmlFor="export-scope">Products to download</label><select id="export-scope" value={exportScope} disabled={!!exporting} onChange={e => setExportScope(e.target.value as 'all' | 'filtered')}><option value="filtered">Current filtered products ({filteredProducts.length})</option><option value="all">All products ({products.length})</option></select></div><div style={{display:'flex', flexWrap:'wrap', gap:8, marginTop:12}}>{(['pdf','xlsx','docx'] as const).map(format => <button key={format} type="button" className="button button-outline" disabled={!!exporting} onClick={() => handleExport(format)}>{exporting === format ? <Loader2 size={14} className="spin" /> : <Download size={14} />} {format.toUpperCase()}</button>)}</div><p style={{fontSize:12, marginTop:12}}>For the import-compatible inventory Excel file, use Excel Import / Export.</p>{exportError && <p role="alert">{exportError}</p>}</div>
+        <div className="admin-modal-foot"><button type="button" className="button button-outline" disabled={!!exporting} onClick={() => setExportModalOpen(false)}>Close</button></div>
+      </section></div>}
       {/* Toast Notification */}
       {toast && (
         <div className="toast" role="status">
