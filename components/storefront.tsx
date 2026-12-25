@@ -4,7 +4,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
-  Search, ShoppingBag, UserRound, Menu, X, ChevronDown, ChevronRight,
+  Pause, Play, Search, ShoppingBag, UserRound, Menu, X, ChevronDown, ChevronRight,
   SlidersHorizontal, Plus, Minus, Trash2, ShieldCheck, Truck, RotateCcw,
   Heart, ArrowRight, Eye, Check, Upload, FileSpreadsheet,
   LockKeyhole, PackageSearch, CircleHelp, Mail, MapPin, Star, ArrowUpDown,
@@ -38,6 +38,7 @@ function readCSV(text: string) {
 }
 
 export default function Storefront({ initialProducts }: { initialProducts?: Product[] } = {}) {
+  const [holidayPaused, setHolidayPaused] = useState(false);
   const [productList, setProductList] = useState<Product[]>(initialProducts || products);
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState('All products');
@@ -172,8 +173,15 @@ export default function Storefront({ initialProducts }: { initialProducts?: Prod
   const acceptCookies = (choice: Exclude<CookieChoice, null>) => { setCookieChoice(choice); setCookieSettingsOpen(false); try { localStorage.setItem('gl-cookie-choice', choice); localStorage.setItem('gl-cookie-preferences', JSON.stringify({ essential: true, analytics: choice === 'accepted' ? true : choice === 'custom' ? analyticsCookies : false, marketing: choice === 'accepted' ? true : choice === 'custom' ? marketingCookies : false, savedAt: new Date().toISOString() })); } catch {} };
 
   return <main className="store-shell gl-refined gl-architecture gl-marketplace" id="top">
-    <div className="compliance-bar"><ShieldCheck size={14}/><span>21+ ONLY · VALID ID REQUIRED</span></div>
-    <header className="market-header">
+    <div className="compliance-bar"><ShieldCheck size={14}/><span>21+ ONLY · VALID ID REQUIRED</span>
+        <button type="button" className="holiday-toggle"
+          aria-label={holidayPaused ? 'Play Christmas animation' : 'Pause Christmas animation'}
+          onClick={() => setHolidayPaused(paused => !paused)}>
+          {holidayPaused ? <Play size={14} /> : <Pause size={14} />}
+        </button>
+    </div>
+    <header className="market-header" data-paused={holidayPaused}>
+      <div className="holiday-flight" aria-hidden="true" />
       <a className="market-brand" href="#top" aria-label="Golden Leaf home"><Image src="/golden-leaf-logo.png" width={270} height={130} alt="Golden Leaf Tobacco and Vape" priority/></a>
       <form className="market-search" onSubmit={e=>{e.preventDefault();jump('shop');}}><Search size={21}/><input id="site-search" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search by name, brand or category" aria-label="Search catalogue"/>{query&&<button type="button" aria-label="Clear search" onClick={()=>setQuery('')}><X size={16}/></button>}<button type="submit" className="market-search-submit">Search</button></form>
       <div className="market-header-actions"><a href="#location" aria-label="Store location"><MapPin size={21}/><span>Location</span></a><button type="button" onClick={()=>setNotice(`${favorites.length} saved listings`)} aria-label="Saved listings"><Heart size={21}/><span>Saved</span></button><button type="button" onClick={()=>setCartOpen(true)} aria-label={`Saved selection, ${count} items`}><ShoppingBag size={21}/><span>My list</span><b>{count}</b></button><button type="button" className="market-mobile-toggle" onClick={()=>setMobileOpen(v=>!v)} aria-expanded={mobileOpen} aria-label="Toggle navigation">{mobileOpen?<X/>:<Menu/>}</button></div>
