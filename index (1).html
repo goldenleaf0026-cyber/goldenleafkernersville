@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Christmas at Golden Leaf | Kernersville, NC</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#10110f;color:#fff6dc;height:100vh;height:100dvh;display:flex;flex-direction:column}
+header{isolation:isolate;position:relative;overflow:hidden;flex:none;text-align:center;background:radial-gradient(ellipse at 50% 120%,#235649,transparent 65%),linear-gradient(105deg,#031c18,#103931,#031c18);border-bottom:1px solid #dbb666;padding:12px 0 10px}
+h1{margin:0;font:italic 500 clamp(24px,3vw,38px)/1.12 Georgia,serif;text-shadow:0 2px 6px #001c16}
+p{margin:5px 0 0;font:600 clamp(8px,.85vw,11px)/1.3 Arial,sans-serif;letter-spacing:.32em;text-transform:uppercase;color:#f5d389}
+h1:before,h1:after{content:'✦';display:inline-block;vertical-align:middle;color:#ffe597;font:normal .46em Georgia;margin:0 .95em;text-shadow:0 0 9px #ffbd45}
+svg{position:absolute;top:0;left:0;height:100%;width:36%;z-index:-1}
+svg.right{left:auto;right:0;transform:scaleX(-1)}
+#snow{position:absolute;inset:0;pointer-events:none;z-index:-2;mask-image:linear-gradient(90deg,black 25%,#0003 45% 55%,black 75%)}
+i{position:absolute;top:-5px;width:var(--size);height:var(--size);background:ivory;border-radius:50%;opacity:.65;animation:drift linear infinite}
+@keyframes drift{to{transform:translate(20px,105px)}}
+button{position:absolute;right:6px;bottom:3px;color:#fff5d1;background:#041f1bc9;border:1px solid #e1c58166;border-radius:50%;height:26px;width:26px;cursor:pointer;line-height:1;padding:0}
+button:before{content:"";display:block;margin:auto;width:4px;height:10px;border-inline:2px solid currentColor}.paused button:before{width:0;height:0;border:5px solid transparent;border-left:8px solid currentColor;margin-left:9px}
+button:hover,button:focus-visible{background:#852737}
+.paused i{animation-play-state:paused}
+iframe{width:100%;flex:1;min-height:0;border:0}
+aside{margin:auto;text-align:center;padding:24px;font:16px/1.65 system-ui;color:#e0dbca}
+@media(max-width:650px){svg{width:calc(50% - 98px)}h1:before,h1:after{margin:0 .45em}header{padding:11px 0}p{letter-spacing:.22em}}
+@media(prefers-reduced-motion:reduce){i,button{display:none}}
+</style>
+</head>
+<body>
+<header>
+<div id="snow" aria-hidden="true"></div>
+<svg aria-hidden="true" viewBox="0 0 460 88" preserveAspectRatio="xMinYMin slice">
+<defs>
+<radialGradient id="ruby" cx=".33" cy=".26" r=".73">
+<stop stop-color="#ffad92"/><stop offset=".22" stop-color="#e63840"/><stop offset=".8" stop-color="#840f24"/><stop offset="1" stop-color="#480817"/>
+</radialGradient>
+<radialGradient id="gold" cx=".32" cy=".26" r=".73">
+<stop stop-color="#fffce0"/><stop offset=".36" stop-color="#ffd071"/><stop offset=".9" stop-color="#9b5819"/><stop offset="1" stop-color="#e4ad44"/>
+</radialGradient>
+<radialGradient id="light"><stop stop-color="#fffde1"/><stop offset=".18" stop-color="#ffe38e"/><stop offset=".24" stop-color="#ffbb44" stop-opacity=".5"/><stop offset="1" stop-color="#ef9b29" stop-opacity="0"/></radialGradient>
+<g id="ball">
+<path d="M0 -80V-18" stroke="#f3d08b" stroke-width=".8"/>
+<rect x="-5" y="-21" width="10" height="7" rx="2" fill="url(#gold)"/>
+<circle r="16" stroke="#ffe0aa" stroke-width=".45"/>
+<path d="M-15 -4Q0 3 15 -4M-15 3Q0 10 15 3" fill="none" stroke="#ffdf94"/>
+<path d="M0 -4L2 2L0 8L-2 2Z" fill="#fff2be"/>
+</g>
+<g id="pine" stroke-linecap="round"><path d="M0 0Q50 9 95 0" fill="none" stroke="#936a32" stroke-width="2"/></g>
+</defs>
+<g id="trim">
+<use href="#ball" x="62" y="52" fill="url(#ruby)"/>
+<use href="#ball" transform="translate(104 29) scale(.72)" fill="url(#gold)"/>
+<use href="#ball" x="214" y="47" fill="url(#gold)"/>
+<use href="#ball" transform="translate(260 29) scale(.78)" fill="url(#ruby)"/>
+<use href="#ball" transform="translate(341 39) scale(.66)" fill="url(#ruby)"/>
+<g id="branches"></g>
+<path d="M0 9Q92 46 175 9Q258 41 307 5Q364 35 444 -2" stroke="#b08a49" fill="none"/>
+<g id="lights"></g>
+</g>
+</svg>
+<svg class="right" aria-hidden="true" viewBox="0 0 460 88" preserveAspectRatio="xMinYMin slice"><use href="#trim"/></svg>
+<h1>Merry Christmas</h1>
+<p>From Golden Leaf</p>
+<button type="button" aria-label="Pause snowfall"></button>
+</header>
+<script>
+const select = s => document.querySelector(s);
+function draw(parent,tag,attrs){
+  const node=document.createElementNS('http://www.w3.org/2000/svg',tag);
+  for(const [k,v] of Object.entries(attrs)) node.setAttribute(k,v);
+  select(parent).append(node);
+}
+for(let x=0;x<88;x+=3){
+  const y=18*x/95*(1-x/95), len=17-x/9;
+  for(const side of [-1,1]) draw('#pine','path',{
+    d:'M'+x+' '+y+' q8 '+side*len*.75+' '+(len+3)+' '+side*len,
+    stroke:['#34785b','#14513f','#69a07a','#23674c'][x%4],'stroke-width':1.6,fill:'none'
+  });
+}
+for(const [x,y,a,s] of [[-12,0,60,1],[-5,3,22,.85],[0,1,2,1.3],[70,-7,22,1],[115,0,2,1.3],[151,0,40,.8],[220,-4,7,1],[260,-5,21,.7],[302,-7,9,.95]]){
+  draw('#branches','use',{href:'#pine',transform:'translate('+x+' '+y+') rotate('+a+') scale('+s+')'});
+}
+for(const [cx,cy] of [[18,15],[44,22],[87,27],[125,24],[161,14],[196,16],[245,23],[290,15],[328,13],[368,16],[412,10]]) draw('#lights','circle',{cx,cy,r:14,fill:'url(#light)'});
+for(let n=0;n<64;n++){
+  const flake=document.createElement('i');
+  flake.style.cssText='left:'+Math.random()*100+'%;--size:'+(1+Math.random()*2)+'px;animation-duration:'+(4+Math.random()*7)+'s;animation-delay:-'+Math.random()*11+'s';
+  select('#snow').append(flake);
+}
+select('button').onclick=function(){
+  const paused=select('header').classList.toggle('paused');
+  this.setAttribute('aria-label',paused?'Resume snowfall':'Pause snowfall');
+};
+// Serve as public/index.html alongside the Next.js route at /.
+if(location.protocol==='file:' || location.pathname==='/'){
+  const note=document.createElement('aside');
+  note.textContent='Christmas header preview. To load the store, place this file in the Next.js public folder and visit /index.html on the running site.';
+  document.body.append(note);
+}else{
+  const store=document.createElement('iframe');
+  store.title='Golden Leaf storefront';
+  store.src='/'+location.search+location.hash;
+  store.onload=()=>{
+    const doc=store.contentDocument;
+    if(!doc || doc.getElementById('trim')) return;
+    const style=doc.createElement('style');
+    style.textContent=`
+      .gl-marketplace .compliance-bar{background:#701b28;color:#fff6df}
+      .gl-marketplace .market-header{background:linear-gradient(115deg,#081912,#102e26);border-bottom-color:#bd9956}
+      .gl-marketplace .market-nav,.gl-marketplace .market-nav-inner{background:#0b241e}
+      .gl-marketplace .market-search{background:#101b18;border-color:#cfad68}
+      .gl-marketplace .market-header-actions b{background:#a92539;color:#fff}
+    `;
+    doc.head.append(style);
+  };
+  document.body.append(store);
+}
+</script>
+</body>
+</html>
