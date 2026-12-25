@@ -47,8 +47,8 @@
 
 /* Christmas storefront header */
 .gl-marketplace .compliance-bar > span:only-of-type { display: inline; }
-.gl-marketplace .compliance-bar { position: relative; }
-.gl-marketplace .market-header {
+.gl-marketplace[data-christmas] .compliance-bar { position: relative; }
+.gl-marketplace[data-christmas] .market-header {
   position: relative;
   isolation: isolate;
   overflow: clip;
@@ -60,7 +60,7 @@
     linear-gradient(#142f47, #0a1420 68%, #090c10);
   border-bottom: 1px solid var(--market-border);
 }
-.market-header::before {
+[data-christmas] .market-header::before {
   content: "";
   position: absolute;
   right: 3%;
@@ -70,22 +70,22 @@
   border-radius: 50%;
   box-shadow: -6px 3px 0 #ffe6ae;
 }
-.market-header .market-search {
+[data-christmas] .market-header .market-search {
   margin-top: 24px;
   background: #0b1220d9;
   border-color: #dbb65a80;
 }
-.market-header .market-brand, .market-header .market-header-actions {
+[data-christmas] .market-header .market-brand, [data-christmas] .market-header .market-header-actions {
   filter: drop-shadow(0 1px 3px #000);
 }
 @media (min-width: 601px) and (max-width: 900px) {
-  .market-header .market-search { margin-top: 16px; }
+  [data-christmas] .market-header .market-search { margin-top: 16px; }
   .market-header .holiday-flight { height: 32px; }
 }
 @media (max-width: 600px) {
-  .market-header .market-search { margin-top: 0; }
+  [data-christmas] .market-header .market-search { margin-top: 0; }
   .market-header .holiday-flight { top: 44px; height: 39px; }
-  .market-header::before { left: 44%; right: auto; top: 8px; }
+  [data-christmas] .market-header::before { left: 44%; right: auto; top: 8px; }
 }
 .holiday-flight {
   position: absolute;
@@ -133,3 +133,75 @@
   50%  { left: 50%; transform: translate(-50%, -3%); }
   to   { left: 100%; transform: translate(0, 6%); }
 }
+
+/* Seasonal details stay outside the controls and do not intercept clicks. */
+[data-christmas] .market-brand { position: relative; width: fit-content; }
+[data-christmas] .market-brand::after {
+  content: ""; position: absolute; pointer-events: none;
+  width: 26%; aspect-ratio: 90/65; left: 39%; top: -15%;
+  background: url('/winter-hat.svg') center/contain no-repeat; transform: rotate(15deg);
+}
+.winter-trim { position: relative; z-index: 12; height: 0; pointer-events: none; }
+.winter-trim i {
+  position: absolute; inset: 0 0 auto; height: 32px;
+  background: url('/winter-lights.svg') repeat-x center top / 200px 32px;
+  filter: drop-shadow(0 1px 4px #ffbf55);
+}
+.winter-trim::before, .winter-trim::after {
+  content: ""; position: absolute; top: 0; z-index: 1;
+  width: clamp(54px,7vw,128px); aspect-ratio: 152/124;
+  background: url('/winter-pine.svg') center/contain no-repeat;
+}
+.winter-trim::after { right: 0; transform: scaleX(-1); }
+.winter-trim::before { left: 0; }
+[data-christmas] .market-home { padding-top: 39px; }
+[data-christmas] .market-intro { padding-inline: clamp(30px,4vw,72px); }
+.winter-air { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 16; user-select: none; }
+.winter-air i { position: absolute; top: -14px; background: #fff; border-radius: 50%; box-shadow: 0 0 5px #fff9; }
+.winter-air span { position: absolute; color: #ffe090; font-size: 15px; opacity: 0; text-shadow: 0 0 9px #ffbc38; }
+.gl-marketplace .winter-bell {
+  position: fixed; right: 16px; bottom: calc(18px + env(safe-area-inset-bottom)); z-index: 17;
+  width: 46px; height: 46px; border: 1px solid #edc269; border-radius: 50%;
+  display: flex; flex-direction: column; justify-content: center; align-items: center;
+  background: radial-gradient(circle at 40% 20%,#b82d36,#6e0f21); color: #ffde8e;
+  box-shadow: 0 4px 14px #0008; cursor: pointer;
+}
+.winter-bell:hover svg:last-child { transform: rotate(-18deg); }
+.winter-scene {
+  position: relative; isolation: isolate; overflow: hidden; text-align: center; color: #ffe3a6;
+  margin: 28px calc(-1 * clamp(20px,5vw,84px)) -18px;
+  padding: 50px 0 64px; background: radial-gradient(ellipse at bottom,#20435b,transparent 75%),linear-gradient(#0b0b0b,#122b3d);
+}
+.winter-scene::before, .winter-scene::after {
+  content: ""; position: absolute; bottom: 0; left: 0; z-index: -1;
+  width: min(27%,340px); aspect-ratio: 310/166; background: url('/winter-grove.svg') bottom left/contain no-repeat;
+}
+.winter-scene::after { left: auto; right: 0; transform: scaleX(-1); }
+.winter-scene span { display: block; font: italic clamp(28px,4.4vw,64px)/1.2 Georgia,serif; }
+.winter-scene small { display: block; margin-top: 10px; color: #f5ebd7; font-size: 10px; letter-spacing: .17em; text-transform: uppercase; }
+[data-christmas] .footer { overflow: hidden; position: relative; }
+[data-christmas] .footer::after {
+  content: ""; position: absolute; bottom: 0; left: 0; width: 100%; height: 18px;
+  background: radial-gradient(ellipse 55% 100% at 50% 100%,#eff7fa 96%,transparent 100%) 0 0/32% 100% repeat-x,linear-gradient(transparent 55%,#eff7fa 55%);
+}
+@media (max-width: 640px) {
+  .winter-scene { padding: 24px 0 104px; }
+  .winter-scene::before,.winter-scene::after { width: min(49%,180px); }
+  .winter-air i:nth-child(n+31) { display: none; }
+  [data-christmas] .market-intro { padding-inline: 0; }
+  [data-christmas] .market-home { padding-top: 44px; }
+  .winter-trim i { background-size: 155px auto; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .winter-air i { animation: winter-snow linear infinite; }
+  .winter-scrolling span { animation: winter-glint 1.8s ease-in-out infinite; }
+  .winter-trim i { animation: winter-glow 2.8s ease-in-out infinite alternate; }
+  [data-paused="true"] .winter-air i, [data-paused="true"] .winter-trim i { animation-play-state: paused; }
+}
+@keyframes winter-snow {
+  from { transform: translate3d(-12px,0,0); }
+  50% { transform: translate3d(20px,51vh,0); }
+  to { transform: translate3d(-8px,calc(100vh + 30px),0); }
+}
+@keyframes winter-glow { from { opacity: .72; } to { opacity: 1; filter: drop-shadow(0 1px 6px #ffb33d) brightness(1.24); } }
+@keyframes winter-glint { 0%,100% { opacity: 0; transform: scale(.35); } 50% { opacity: .9; transform: translateY(-12px) scale(1); } }
