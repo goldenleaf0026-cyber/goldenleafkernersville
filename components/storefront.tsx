@@ -1,5 +1,6 @@
 'use client';
 
+import { CHRISTMAS_ENABLED, ChristmasEffects } from './christmas';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useCallback, useEffect, useMemo, useState } from 'react';
@@ -172,21 +173,23 @@ export default function Storefront({ initialProducts }: { initialProducts?: Prod
   };
   const acceptCookies = (choice: Exclude<CookieChoice, null>) => { setCookieChoice(choice); setCookieSettingsOpen(false); try { localStorage.setItem('gl-cookie-choice', choice); localStorage.setItem('gl-cookie-preferences', JSON.stringify({ essential: true, analytics: choice === 'accepted' ? true : choice === 'custom' ? analyticsCookies : false, marketing: choice === 'accepted' ? true : choice === 'custom' ? marketingCookies : false, savedAt: new Date().toISOString() })); } catch {} };
 
-  return <main className="store-shell gl-refined gl-architecture gl-marketplace" id="top">
+  return <main className="store-shell gl-refined gl-architecture gl-marketplace" id="top" data-christmas={CHRISTMAS_ENABLED ? 'on' : undefined} data-paused={holidayPaused}>
+    {CHRISTMAS_ENABLED && <ChristmasEffects paused={holidayPaused} />}
     <div className="compliance-bar"><ShieldCheck size={14}/><span>21+ ONLY · VALID ID REQUIRED</span>
-        <button type="button" className="holiday-toggle"
-          aria-label={holidayPaused ? 'Play Christmas animation' : 'Pause Christmas animation'}
+      {CHRISTMAS_ENABLED && <button type="button" className="holiday-toggle"
+          aria-label={holidayPaused ? 'Play Christmas animations' : 'Pause Christmas animations'}
           onClick={() => setHolidayPaused(paused => !paused)}>
           {holidayPaused ? <Play size={14} /> : <Pause size={14} />}
-        </button>
+      </button>}
     </div>
     <header className="market-header" data-paused={holidayPaused}>
-      <div className="holiday-flight" aria-hidden="true" />
+      {CHRISTMAS_ENABLED && <div className="holiday-flight" aria-hidden="true" />}
       <a className="market-brand" href="#top" aria-label="Golden Leaf home"><Image src="/golden-leaf-logo.png" width={270} height={130} alt="Golden Leaf Tobacco and Vape" priority/></a>
       <form className="market-search" onSubmit={e=>{e.preventDefault();jump('shop');}}><Search size={21}/><input id="site-search" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search by name, brand or category" aria-label="Search catalogue"/>{query&&<button type="button" aria-label="Clear search" onClick={()=>setQuery('')}><X size={16}/></button>}<button type="submit" className="market-search-submit">Search</button></form>
       <div className="market-header-actions"><a href="#location" aria-label="Store location"><MapPin size={21}/><span>Location</span></a><button type="button" onClick={()=>setNotice(`${favorites.length} saved listings`)} aria-label="Saved listings"><Heart size={21}/><span>Saved</span></button><button type="button" onClick={()=>setCartOpen(true)} aria-label={`Saved selection, ${count} items`}><ShoppingBag size={21}/><span>My list</span><b>{count}</b></button><button type="button" className="market-mobile-toggle" onClick={()=>setMobileOpen(v=>!v)} aria-expanded={mobileOpen} aria-label="Toggle navigation">{mobileOpen?<X/>:<Menu/>}</button></div>
     </header>
     <nav className={`market-nav ${mobileOpen?'market-nav-open':''}`} aria-label="Catalogue and store navigation"><div className="market-nav-inner"><button type="button" className="market-all" onClick={()=>setMoreCategoriesOpen(v=>!v)} aria-expanded={moreCategoriesOpen}><Menu size={18}/> Categories <ChevronDown size={15}/></button>{categories.filter(c=>c!=='All products').slice(0,8).map(c=><button type="button" key={c} className={category===c?'active':''} onClick={()=>chooseCategory(c)}>{c}</button>)}<a href="#inside" onClick={()=>setMobileOpen(false)}>Gallery</a><a href="#about" onClick={()=>setMobileOpen(false)}>About</a></div>{moreCategoriesOpen&&<div className="market-dropdown">{categories.map(c=><button key={c} type="button" onClick={()=>chooseCategory(c)}>{c}<ChevronRight size={14}/></button>)}</div>}</nav>
+    {CHRISTMAS_ENABLED && <div aria-hidden="true" className="winter-trim"><i /></div>}
     <MarketplaceMedia categories={categories} onBrowse={(c,term)=>{setQuery(term||'');setBrandFilter('All brands');setInStockOnly(false);setMaxPrice(null);chooseCategory(c);}}/>
     <section className="shop-section" id="shop"><div className="shop-heading" data-reveal><div><div className="eyebrow">PRODUCT DIRECTORY</div><h2>Product <em>catalogue.</em></h2><p>Browse products by category or brand.</p></div><span className="result-count">{shown.length} {shown.length === 1 ? 'PRODUCT' : 'PRODUCTS'}</span></div>
       <div className="gl-catalog-search"><label className="header-search"><Search size={22}/><input id="catalog-search" value={query} onChange={e => setQuery(e.target.value)} placeholder="Search the catalogue by name, brand or category" aria-label="Search products"/><kbd>Ctrl K</kbd>{query && <button type="button" aria-label="Clear search" onClick={() => setQuery('')}><X size={16}/></button>}</label><span>{productList.length} total records</span></div>
@@ -337,6 +340,10 @@ export default function Storefront({ initialProducts }: { initialProducts?: Prod
         <span className="footer-store-note">Confirm prices and availability in store. Online ordering is not offered.</span>
         <Link href="/admin" className="admin-link footer-admin-login">Admin Login</Link>
       </div>
+      {CHRISTMAS_ENABLED && <div className="winter-scene">
+        <span>Merry Christmas</span>
+        <small>From all of us at Golden Leaf</small>
+      </div>}
     </footer>
 
     {shareProduct && <div className="overlay" onMouseDown={e => { if (e.target === e.currentTarget) setShareProduct(null); }}><section className="product-share-modal" role="dialog" aria-modal="true" aria-label={`Share ${shareProduct.name}`}>
