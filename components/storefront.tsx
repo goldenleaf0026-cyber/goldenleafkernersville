@@ -1,5 +1,6 @@
 'use client';
 
+import { GiftScene, ChristmasDivider } from './holiday-art';
 import { CHRISTMAS_ENABLED, ChristmasEffects } from './christmas';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -191,6 +192,7 @@ export default function Storefront({ initialProducts }: { initialProducts?: Prod
     <nav className={`market-nav ${mobileOpen?'market-nav-open':''}`} aria-label="Catalogue and store navigation"><div className="market-nav-inner"><button type="button" className="market-all" onClick={()=>setMoreCategoriesOpen(v=>!v)} aria-expanded={moreCategoriesOpen}><Menu size={18}/> Categories <ChevronDown size={15}/></button>{categories.filter(c=>c!=='All products').slice(0,8).map(c=><button type="button" key={c} className={category===c?'active':''} onClick={()=>chooseCategory(c)}>{c}</button>)}<a href="#inside" onClick={()=>setMobileOpen(false)}>Gallery</a><a href="#about" onClick={()=>setMobileOpen(false)}>About</a></div>{moreCategoriesOpen&&<div className="market-dropdown">{categories.map(c=><button key={c} type="button" onClick={()=>chooseCategory(c)}>{c}<ChevronRight size={14}/></button>)}</div>}</nav>
     {CHRISTMAS_ENABLED && <div aria-hidden="true" className="winter-trim"><i /></div>}
     <MarketplaceMedia categories={categories} onBrowse={(c,term)=>{setQuery(term||'');setBrandFilter('All brands');setInStockOnly(false);setMaxPrice(null);chooseCategory(c);}}/>
+    {CHRISTMAS_ENABLED && <GiftScene />}
     <section className="shop-section" id="shop"><div className="shop-heading" data-reveal><div><div className="eyebrow">PRODUCT DIRECTORY</div><h2>Product <em>catalogue.</em></h2><p>Browse products by category or brand.</p></div><span className="result-count">{shown.length} {shown.length === 1 ? 'PRODUCT' : 'PRODUCTS'}</span></div>
       <div className="gl-catalog-search"><label className="header-search"><Search size={22}/><input id="catalog-search" value={query} onChange={e => setQuery(e.target.value)} placeholder="Search the catalogue by name, brand or category" aria-label="Search products"/><kbd>Ctrl K</kbd>{query && <button type="button" aria-label="Clear search" onClick={() => setQuery('')}><X size={16}/></button>}</label><span>{productList.length} total records</span></div>
       <div className="shop-layout"><aside className="filter-sidebar"><div className="filter-title"><b>Filter products</b><button onClick={() => { setCategory('All products'); setBrandFilter('All brands'); setInStockOnly(false); setMaxPrice(null); setQuery(''); }}>Clear all</button></div><div className="filter-group"><h3>Categories</h3>{categories.filter(c => c !== 'New arrivals').map(c => <button key={c} className={`filter-category ${category === c ? 'active' : ''}`} onClick={() => setCategory(c)}>{c}<ChevronRight size={14}/></button>)}</div><div className="filter-group"><h3>Brand</h3><select className="filter-select" value={brandFilter} onChange={e => setBrandFilter(e.target.value)} aria-label="Filter by brand">{brands.map(b => <option key={b}>{b}</option>)}</select></div><div className="filter-group"><div className="filter-heading-line"><h3>Price range</h3><b>{maxPrice === null ? 'Any price' : `Up to ${money(maxPrice)}`}</b></div><input className="price-range" type="range" min="0" max={priceCeiling} step="5" value={maxPrice ?? priceCeiling} onChange={e => setMaxPrice(Number(e.target.value) === priceCeiling ? null : Number(e.target.value))} aria-label="Maximum price"/><div className="price-range-labels"><span>$0</span><span>{money(priceCeiling)}</span></div></div><div className="filter-group"><label className="check-row"><input type="checkbox" checked={inStockOnly} onChange={e => setInStockOnly(e.target.checked)}/><span>Show in-stock listings only</span></label></div></aside>
@@ -252,8 +254,10 @@ export default function Storefront({ initialProducts }: { initialProducts?: Prod
         </div>
       </div>
     </section>
+    {CHRISTMAS_ENABLED && <ChristmasDivider kind="bells" />}
     <HorizontalTour />
     <InsideStore />
+    {CHRISTMAS_ENABLED && <ChristmasDivider kind="stockings" />}
     <section className="editorial" id="about" data-reveal><div className="editorial-art photo-watermark"><Image src="/images/store/optimized/store-01-shelves.webp" alt="Fully stocked shelves inside the Golden Leaf store" fill sizes="(max-width: 560px) 100vw, 50vw" className="editorial-photo"/><span className="editorial-art-caption">GOLDEN LEAF · KERNERSVILLE SHELVES</span></div><div className="editorial-copy"><div className="eyebrow">ABOUT GOLDEN LEAF</div><h2>The Golden Leaf<br/><em>location.</em></h2><p>Golden Leaf is a physical retail store at 2020 W Mountain St in Kernersville, NC. Inside, you will find a full tobacco display wall, tall shelves of packaged goods, lit glass display cabinets and a vape and accessories counter — photographed here exactly as they look in store.</p><button className="button button-outline" onClick={() => jump('location')}>Visit us in store <ArrowRight size={16}/></button></div></section>
 
     <section className="store-location-section" id="location" data-reveal>
@@ -306,6 +310,7 @@ export default function Storefront({ initialProducts }: { initialProducts?: Prod
       </div>
     </section>
 
+    {CHRISTMAS_ENABLED && <ChristmasDivider kind="wreath" />}
     <section className="newsletter" data-reveal><div><div className="eyebrow">QUESTIONS OR FEEDBACK?</div><h2>We're here to <em>help.</em></h2><p>Stop by our store at 2020 W Mountain St, Kernersville, NC 27284, or use the information panel below.</p></div><div className="newsletter-side"><span><LockKeyhole size={15}/> Your privacy matters.</span><button className="button button-dark" onClick={() => setHelpOpen(true)}>Shopping information <ArrowRight size={16}/></button></div></section>
     <footer className="footer">
       <div className="footer-top">
