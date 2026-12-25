@@ -205,3 +205,26 @@
 }
 @keyframes winter-glow { from { opacity: .72; } to { opacity: 1; filter: drop-shadow(0 1px 6px #ffb33d) brightness(1.24); } }
 @keyframes winter-glint { 0%,100% { opacity: 0; transform: scale(.35); } 50% { opacity: .9; transform: translateY(-12px) scale(1); } }
+
+/* Christmas tree and wrapped presents */
+
+.gift-scene{position:relative;overflow:clip;pointer-events:none;background:radial-gradient(ellipse at 50% 70%,#51331266,transparent 54%);margin:18px auto 0;isolation:isolate}
+.gift-scene svg{display:block;width:min(100%,780px);height:auto;margin:auto;overflow:visible}
+.gift-scene:before{content:'';position:absolute;left:5%;right:5%;top:76%;height:1px;background:linear-gradient(90deg,transparent,#ac823c 18%,transparent 35% 65%,#ac823c 82%,transparent);z-index:-1}
+@media(max-width:600px){.gift-scene svg{width:135%;max-width:none;margin-left:-17.5%}}
+@media(prefers-reduced-motion:no-preference){.gift-scene .shine{animation:twinkleGift 1.9s infinite alternate ease-in-out}.gift-scene .bob{animation:bobGift 4s infinite ease-in-out;transform-origin:0 -54px}[data-paused=true] .gift-scene *{animation-play-state:paused!important}}
+@keyframes twinkleGift{from{opacity:.22}to{opacity:1}}
+@keyframes bobGift{0%,75%,100%{transform:translateY(0)}86%{transform:translateY(-4px)}}
+
+.festive-divider {
+  display: grid; place-items: center; pointer-events: none;
+  background: radial-gradient(ellipse 200px 80px at center,#d9a23b16,transparent);
+}
+.festive-divider svg { width: min(80%,340px); height: auto; }
+@media (prefers-reduced-motion: no-preference) {
+  .festive-divider .sway { animation: holiday-sway 3s ease-in-out infinite alternate; }
+  .festive-divider .glimmer { animation: twinkleGift 2s ease-in-out infinite alternate; }
+  [data-paused="true"] .festive-divider .sway,
+  [data-paused="true"] .festive-divider .glimmer { animation-play-state: paused; }
+}
+@keyframes holiday-sway { from { transform: rotate(-6deg); } to { transform: rotate(6deg); } }
