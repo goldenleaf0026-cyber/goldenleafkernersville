@@ -188,7 +188,7 @@ function Dial() {
           <stop offset="1" stopColor="#a46824" />
         </linearGradient>
       </defs>
-      <circle r="95" fill="#0a0d19" stroke={gold} strokeWidth="5" />
+      <circle r="95" fill="#13110d" stroke={gold} strokeWidth="5" />
       <g fill="none" stroke={gold}>
         <circle r="89" />
         <circle r="53" opacity=".6" />

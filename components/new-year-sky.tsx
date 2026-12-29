@@ -25,7 +25,7 @@ function render(
       g.save();
       g.translate(x, y);
       g.rotate(r() * 5 + time * drift);
-      g.fillStyle = ['#ffda8a', '#ce9942', '#efb655', '#c6a2e2'][i % 4];
+      g.fillStyle = ['#ffda8a', '#ce9942', '#efb655', '#f4cb77'][i % 4];
       g.globalAlpha = 0.35 + 0.55 * r();
       if (i % 4) g.fillRect(0, 0, 1.6, r() * 6 + 1);
       else {
@@ -100,29 +100,29 @@ function render(
   if (mode === 'header') {
     burst(w * 0.32, 15, 55, '#ffc558');
     burst(w * 0.74, 5, 69, '#eab062');
-    burst(w * 0.95, 6, 43, '#c193ff');
+    burst(w * 0.95, 6, 43, '#f6cb73');
     return;
   }
   if (mode !== 'balloons') {
     burst(w * 0.1, h * 0.36, m ? 53 : 105, '#ffb353');
     burst(w * 0.88, h * 0.31, m ? 62 : 115, '#ffcf75');
-    burst(w * (m ? 0.86 : 0.78), h * 0.65, m ? 24 : 73, '#b78cff');
+    burst(w * (m ? 0.86 : 0.78), h * 0.65, m ? 24 : 73, '#ffe1a0');
   }
   if (mode === 'city') {
-    burst(w * 0.27, m ? 16 : 44, m ? 15 : 86, '#e395b9');
+    burst(w * 0.27, m ? 16 : 44, m ? 15 : 86, '#f3c167');
     burst(w * 0.72, m ? 12 : 36, m ? 15 : 94, '#ffcd66');
     for (let i = 0; i < 2; i++)
       for (let x = 0; x < w;) {
         let z = (m ? 5 : 10) + r() * (m ? 11 : 25),
           b = (m ? 8 : 13) + r() * (m ? 25 : 50) * (1 - i * 0.45),
           y = h - b;
-        g.fillStyle = i ? '#060814' : '#211d36';
+        g.fillStyle = i ? '#171613' : '#2e271b';
         g.fillRect(x, y, z, b);
         if (r() < 0.25) g.fillRect(x + z / 2, y - 13, 1, 15);
         for (let a = x + 2; a < x + z - 2; a += 4)
           for (let j = y + 3; j < h - 3; j += 5)
             if (r() < 0.36) {
-              g.fillStyle = r() < 0.45 ? '#ffde8c' : '#857159';
+              g.fillStyle = r() < 0.45 ? '#ffde8c' : '#987538';
               g.fillRect(a, j, 1.6, 2);
             }
         x += z + 1;
@@ -141,7 +141,7 @@ function render(
       g.stroke();
       let a = g.createRadialGradient(-14, -25, 2, 1, -2, 51);
       (black
-        ? ['#a398ae', '#403948', '#161523', '#020208', '#675345']
+        ? ['#b8a887', '#494338', '#1d1a15', '#090806', '#746044']
         : ['#fffbd6', '#ffe397', '#c38728', '#78430b', '#ffdb84']
       ).forEach((v, i) => a.addColorStop(i * 0.25, v));
       g.fillStyle = a;
