@@ -51,7 +51,7 @@
 .gl-new-year .market-header {
   position: relative;
   isolation: isolate;
-  background: linear-gradient(#0e0e1a, #100f12);
+  background: #12110f;
   overflow: hidden;
 }
 .gl-new-year .market-brand {
@@ -89,6 +89,27 @@
   pointer-events: none;
   z-index: -1;
 }
+.gl-new-year :is(.ny, .foil, .clockzone, .balltrim, .ribbon, .skyline, .party) {
+  background:
+    radial-gradient(ellipse at center, #e9ab2810, transparent 71%),
+    var(--ny-surface, #100f0e);
+  box-shadow: none;
+}
+.gl-new-year .clockzone {
+  --ny-surface: linear-gradient(#100f0e, #141311);
+}
+.gl-new-year .balltrim {
+  --ny-surface: linear-gradient(#141311, #181715);
+}
+.gl-new-year .ribbon {
+  --ny-surface: linear-gradient(#181715, #100f0e);
+}
+.gl-new-year .skyline {
+  --ny-surface: linear-gradient(#100f0e, #191816);
+}
+.gl-new-year .party {
+  --ny-surface: #0c0b0a;
+}
 .gl-new-year .ny {
   height: 232px;
   position: relative;
@@ -98,10 +119,7 @@
   justify-content: center;
   gap: 55px;
   color: #fce4ae;
-  background:
-    radial-gradient(ellipse at 46% 110%, #49313266, transparent 60%),
-    linear-gradient(120deg, #100d1c, #080b17 63%, #171025);
-  border-bottom: 1px solid #856036;
+  border-bottom: 1px solid transparent;
   overflow: hidden;
 }
 .gl-new-year .nycopy {
@@ -194,7 +212,7 @@
   display: grid;
   place-items: center;
   border: 1px solid #f0d08d;
-  background: #15101dee;
+  background: #12110f;
   border-radius: 50%;
   z-index: 18;
 }
@@ -241,7 +259,7 @@
   opacity: 0.65;
 }
 .gl-new-year .nytitle {
-  text-shadow: 0 2px 6px #050411;
+  text-shadow: 0 2px 6px #100e09;
 }
 
 .gl-new-year .market-nav:after,
@@ -285,8 +303,7 @@
   height: 184px;
   display: grid;
   place-items: center;
-  background: linear-gradient(100deg, #0b0a0d, #1e1424, #0c0b10);
-  border-block: 1px solid #efc57533;
+  border-block: 1px solid transparent;
 }
 .gl-new-year .foil canvas,
 .gl-new-year .skyline canvas,
@@ -331,7 +348,6 @@
   justify-content: center;
   text-align: center;
   gap: 42px;
-  background: radial-gradient(ellipse at 50% 110%, #382542, #0c0a14 77%);
   height: 245px;
 }
 .gl-new-year .clockzone .dial {
@@ -350,7 +366,6 @@
 }
 .gl-new-year .skyline {
   height: 158px;
-  background: linear-gradient(#090c1a, #483556);
 }
 .gl-new-year .skyline .nytitle {
   font-size: 36px;
@@ -379,7 +394,6 @@
   height: 114px;
   overflow: hidden;
   isolation: isolate;
-  background: linear-gradient(#12100f, #1e1521, #12110f);
 }
 .gl-new-year .balltrim canvas,
 .gl-new-year .ribbon svg {
@@ -483,7 +497,7 @@
   height: 34px;
   border-radius: 50%;
   border: 1px solid #d4af65;
-  background: #13121bf2;
+  background: #12110ff2;
   z-index: 18;
 }
 .gl-new-year .nyrocket {
