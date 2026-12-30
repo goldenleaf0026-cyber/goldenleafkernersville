@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Image from 'next/image';
 import Link from 'next/link';
-import { LockKeyhole, UserRound, ArrowRight, ShieldCheck, AlertCircle, ArrowLeft, Loader2 } from 'lucide-react';
+import { Eye, EyeOff, LockKeyhole, UserRound, ArrowRight, ShieldCheck, AlertCircle, ArrowLeft, Loader2 } from 'lucide-react';
 
 const LOGIN_ERRORS: Record<string, string> = {
   missing_credentials: 'Enter your administrator email or username and password.',
@@ -17,6 +17,7 @@ export default function AdminLoginPage() {
   const router = useRouter();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
@@ -28,6 +29,7 @@ export default function AdminLoginPage() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
+    setShowPassword(false);
     setLoading(true);
 
     try {
@@ -105,7 +107,8 @@ export default function AdminLoginPage() {
               <input
                 id="admin-password"
                 name="password"
-                type="password"
+                type={showPassword ? 'text' : 'password'}
+                style={{ minWidth: 0 }}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••••••"
@@ -113,6 +116,27 @@ export default function AdminLoginPage() {
                 autoComplete="current-password"
                 disabled={loading}
               />
+              <button
+                type="button"
+                aria-controls="admin-password"
+                aria-label={showPassword ? 'Hide password' : 'Show password'}
+                disabled={loading}
+                onMouseDown={(event) => event.preventDefault()}
+                onClick={() => setShowPassword((visible) => !visible)}
+                style={{
+                  display: 'grid',
+                  placeItems: 'center',
+                  flex: '0 0 40px',
+                  height: '100%',
+                  marginRight: -10,
+                  padding: 0,
+                  border: 0,
+                  background: 'transparent',
+                  cursor: 'pointer',
+                }}
+              >
+                {showPassword ? <EyeOff size={18} aria-hidden="true" /> : <Eye size={18} aria-hidden="true" />}
+              </button>
             </div>
           </div>
 
