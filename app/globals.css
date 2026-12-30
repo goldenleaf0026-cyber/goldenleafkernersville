@@ -1502,7 +1502,6 @@ a:hover{color:#D4A72C}
 .footer .footer-col-title{display:none}
 .footer .footer-copy{display:flex;align-items:center;gap:8px}
 .footer .footer-copy span+span::before{content:"\00b7";margin-right:8px;color:rgba(255,255,255,.42)}
-.footer .footer-admin-login-mobile{display:none}
 
 @media(max-width:560px){
   .footer{padding:26px 18px 22px;overflow-x:clip}
@@ -1522,15 +1521,34 @@ a:hover{color:#D4A72C}
   .footer .footer-col a,.footer .footer-col button{display:flex;align-items:center;justify-content:flex-start;width:100%;min-height:40px;padding:8px 0;font-size:13px;line-height:1.45;text-align:left;white-space:normal;color:rgba(255,255,255,.86)}
   .footer .footer-col button{border:0;background:none}
   .footer .footer-col a:hover,.footer .footer-col button:hover{color:#F3EBDD}
-  .footer .footer-admin-login-mobile{display:flex}
-  .footer .footer-admin .admin-link{margin-left:0}
   .footer .footer-bottom{display:flex;flex-direction:column;align-items:flex-start;gap:9px;border-top:1px solid rgba(212,167,44,.32);padding-top:18px;font-size:11px}
   .footer .footer-copy{flex-direction:column;align-items:flex-start;gap:4px;font-size:12px;line-height:1.5;color:rgba(255,255,255,.74)}
   .footer .footer-copy span+span::before{content:none;margin:0}
   .footer .footer-status{font-size:9px;line-height:1.5;letter-spacing:.09em;color:rgba(255,255,255,.64)}
-  .footer .footer-admin-login{display:none}
 }
 
+
+.footer .footer-admin .footer-admin-login {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: 6px;
+  background: #d4a72c;
+  color: #15110a;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.footer .footer-admin .footer-admin-login:hover { background: #edc457; }
+.footer .footer-admin .footer-admin-login:focus-visible {
+  outline: 2px solid #fff4d2;
+  outline-offset: 3px;
+}
 
 .offers-section{--offers-black:#101010;--offers-gold:#D4A72C;--offers-brown:#4A2E1D;--offers-ivory:#F3EBDD;--offers-olive:#78804A;background:var(--offers-black);color:var(--offers-ivory);padding:clamp(52px,7vw,88px) clamp(18px,5vw,78px);border-bottom:1px solid rgba(212,167,44,.28)}
 .offers-inner{width:min(1180px,100%);margin:0 auto}
