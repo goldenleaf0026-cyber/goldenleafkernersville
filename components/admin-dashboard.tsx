@@ -610,7 +610,7 @@ export default function AdminDashboard({
       <header className="admin-topbar">
         <div className="admin-topbar-brand">
           <Image
-            src="/golden-leaf-logo-fast.webp" unoptimized
+            src="/golden-leaf-logo.png"
             width={100}
             height={48}
             alt="Golden Leaf Logo"

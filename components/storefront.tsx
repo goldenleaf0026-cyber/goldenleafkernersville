@@ -327,15 +327,16 @@ export default function Storefront({ initialProducts }: { initialProducts?: Prod
           </section>
           <section className="footer-col footer-admin">
             <h3 className="footer-col-title">Admin access</h3>
-            <Link href="/admin" className="admin-link">Admin Portal</Link>
-            <Link href="/admin" className="admin-link footer-admin-login-mobile">Admin Login</Link>
+            <Link href="/admin" className="footer-admin-login">
+              <LockKeyhole size={15} aria-hidden="true" />
+              Admin Login
+            </Link>
           </section>
         </div>
       </div>
       <div className="footer-bottom">
         <div className="footer-copy"><span>&copy; <StoreYear /> Golden Leaf Tobacco &amp; Vape</span><span>Kernersville, NC</span></div>
         <span className="footer-store-note">Confirm prices and availability in store. Online ordering is not offered.</span>
-        <Link href="/admin" className="admin-link footer-admin-login">Admin Login</Link>
       </div>
     <NewYear part="footer" />
     </footer>
