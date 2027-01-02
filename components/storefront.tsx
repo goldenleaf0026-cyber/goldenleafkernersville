@@ -1,6 +1,5 @@
 'use client';
 
-import { NewYear, Celebration, StoreYear } from './new-year';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useCallback, useEffect, useMemo, useState } from 'react';
@@ -172,18 +171,15 @@ export default function Storefront({ initialProducts }: { initialProducts?: Prod
   };
   const acceptCookies = (choice: Exclude<CookieChoice, null>) => { setCookieChoice(choice); setCookieSettingsOpen(false); try { localStorage.setItem('gl-cookie-choice', choice); localStorage.setItem('gl-cookie-preferences', JSON.stringify({ essential: true, analytics: choice === 'accepted' ? true : choice === 'custom' ? analyticsCookies : false, marketing: choice === 'accepted' ? true : choice === 'custom' ? marketingCookies : false, savedAt: new Date().toISOString() })); } catch {} };
 
-  return <Celebration><main className="store-shell gl-refined gl-architecture gl-marketplace" id="top">
+  return <main className="store-shell gl-refined gl-architecture gl-marketplace" id="top">
     <div className="compliance-bar"><ShieldCheck size={14}/><span>21+ ONLY · VALID ID REQUIRED</span></div>
     <header className="market-header">
-      <NewYear part="header" />
       <a className="market-brand" href="#top" aria-label="Golden Leaf home"><Image src="/golden-leaf-logo.png" width={270} height={130} alt="Golden Leaf Tobacco and Vape" priority/></a>
       <form className="market-search" onSubmit={e=>{e.preventDefault();jump('shop');}}><Search size={21}/><input id="site-search" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search by name, brand or category" aria-label="Search catalogue"/>{query&&<button type="button" aria-label="Clear search" onClick={()=>setQuery('')}><X size={16}/></button>}<button type="submit" className="market-search-submit">Search</button></form>
       <div className="market-header-actions"><a href="#location" aria-label="Store location"><MapPin size={21}/><span>Location</span></a><button type="button" onClick={()=>setNotice(`${favorites.length} saved listings`)} aria-label="Saved listings"><Heart size={21}/><span>Saved</span></button><button type="button" onClick={()=>setCartOpen(true)} aria-label={`Saved selection, ${count} items`}><ShoppingBag size={21}/><span>My list</span><b>{count}</b></button><button type="button" className="market-mobile-toggle" onClick={()=>setMobileOpen(v=>!v)} aria-expanded={mobileOpen} aria-label="Toggle navigation">{mobileOpen?<X/>:<Menu/>}</button></div>
     </header>
     <nav className={`market-nav ${mobileOpen?'market-nav-open':''}`} aria-label="Catalogue and store navigation"><div className="market-nav-inner"><button type="button" className="market-all" onClick={()=>setMoreCategoriesOpen(v=>!v)} aria-expanded={moreCategoriesOpen}><Menu size={18}/> Categories <ChevronDown size={15}/></button>{categories.filter(c=>c!=='All products').slice(0,8).map(c=><button type="button" key={c} className={category===c?'active':''} onClick={()=>chooseCategory(c)}>{c}</button>)}<a href="#inside" onClick={()=>setMobileOpen(false)}>Gallery</a><a href="#about" onClick={()=>setMobileOpen(false)}>About</a></div>{moreCategoriesOpen&&<div className="market-dropdown">{categories.map(c=><button key={c} type="button" onClick={()=>chooseCategory(c)}>{c}<ChevronRight size={14}/></button>)}</div>}</nav>
-    <NewYear part="hero" />
     <MarketplaceMedia categories={categories} onBrowse={(c,term)=>{setQuery(term||'');setBrandFilter('All brands');setInStockOnly(false);setMaxPrice(null);chooseCategory(c);}}/>
-    <NewYear part="year" />
     <section className="shop-section" id="shop"><div className="shop-heading" data-reveal><div><div className="eyebrow">PRODUCT DIRECTORY</div><h2>Product <em>catalogue.</em></h2><p>Browse products by category or brand.</p></div><span className="result-count">{shown.length} {shown.length === 1 ? 'PRODUCT' : 'PRODUCTS'}</span></div>
       <div className="gl-catalog-search"><label className="header-search"><Search size={22}/><input id="catalog-search" value={query} onChange={e => setQuery(e.target.value)} placeholder="Search the catalogue by name, brand or category" aria-label="Search products"/><kbd>Ctrl K</kbd>{query && <button type="button" aria-label="Clear search" onClick={() => setQuery('')}><X size={16}/></button>}</label><span>{productList.length} total records</span></div>
       <div className="shop-layout"><aside className="filter-sidebar"><div className="filter-title"><b>Filter products</b><button onClick={() => { setCategory('All products'); setBrandFilter('All brands'); setInStockOnly(false); setMaxPrice(null); setQuery(''); }}>Clear all</button></div><div className="filter-group"><h3>Categories</h3>{categories.filter(c => c !== 'New arrivals').map(c => <button key={c} className={`filter-category ${category === c ? 'active' : ''}`} onClick={() => setCategory(c)}>{c}<ChevronRight size={14}/></button>)}</div><div className="filter-group"><h3>Brand</h3><select className="filter-select" value={brandFilter} onChange={e => setBrandFilter(e.target.value)} aria-label="Filter by brand">{brands.map(b => <option key={b}>{b}</option>)}</select></div><div className="filter-group"><div className="filter-heading-line"><h3>Price range</h3><b>{maxPrice === null ? 'Any price' : `Up to ${money(maxPrice)}`}</b></div><input className="price-range" type="range" min="0" max={priceCeiling} step="5" value={maxPrice ?? priceCeiling} onChange={e => setMaxPrice(Number(e.target.value) === priceCeiling ? null : Number(e.target.value))} aria-label="Maximum price"/><div className="price-range-labels"><span>$0</span><span>{money(priceCeiling)}</span></div></div><div className="filter-group"><label className="check-row"><input type="checkbox" checked={inStockOnly} onChange={e => setInStockOnly(e.target.checked)}/><span>Show in-stock listings only</span></label></div></aside>
@@ -245,14 +241,10 @@ export default function Storefront({ initialProducts }: { initialProducts?: Prod
         </div>
       </div>
     </section>
-    <NewYear part="clock" />
     <HorizontalTour />
-    <NewYear part="balloons" />
     <InsideStore />
-    <NewYear part="ribbon" />
     <section className="editorial" id="about" data-reveal><div className="editorial-art photo-watermark"><Image src="/images/store/optimized/store-01-shelves.webp" alt="Fully stocked shelves inside the Golden Leaf store" fill sizes="(max-width: 560px) 100vw, 50vw" className="editorial-photo"/><span className="editorial-art-caption">GOLDEN LEAF · KERNERSVILLE SHELVES</span></div><div className="editorial-copy"><div className="eyebrow">ABOUT GOLDEN LEAF</div><h2>The Golden Leaf<br/><em>location.</em></h2><p>Golden Leaf is a physical retail store at 2020 W Mountain St in Kernersville, NC. Inside, you will find a full tobacco display wall, tall shelves of packaged goods, lit glass display cabinets and a vape and accessories counter — photographed here exactly as they look in store.</p><button className="button button-outline" onClick={() => jump('location')}>Visit us in store <ArrowRight size={16}/></button></div></section>
 
-    <NewYear part="skyline" />
     <section className="store-location-section" id="location" data-reveal>
       <div className="store-location-inner">
         <div className="store-location-info">
@@ -335,10 +327,9 @@ export default function Storefront({ initialProducts }: { initialProducts?: Prod
         </div>
       </div>
       <div className="footer-bottom">
-        <div className="footer-copy"><span>&copy; <StoreYear /> Golden Leaf Tobacco &amp; Vape</span><span>Kernersville, NC</span></div>
+        <div className="footer-copy"><span>&copy; {new Date().getFullYear()} Golden Leaf Tobacco &amp; Vape</span><span>Kernersville, NC</span></div>
         <span className="footer-store-note">Confirm prices and availability in store. Online ordering is not offered.</span>
       </div>
-    <NewYear part="footer" />
     </footer>
 
     {shareProduct && <div className="overlay" onMouseDown={e => { if (e.target === e.currentTarget) setShareProduct(null); }}><section className="product-share-modal" role="dialog" aria-modal="true" aria-label={`Share ${shareProduct.name}`}>
@@ -369,5 +360,5 @@ export default function Storefront({ initialProducts }: { initialProducts?: Prod
 
     {!cookieChoice && <div className="cookie-banner"><div className="cookie-copy"><b>Your privacy matters</b><p>We use essential browser storage to keep your product list and remember your preferences. Optional analytics and marketing cookies are off by default.</p><button className="cookie-policy" onClick={() => { setCookieSettingsOpen(true); }}>Cookie preferences</button></div><div className="cookie-actions"><button onClick={() => acceptCookies('rejected')}>Reject optional</button><button onClick={() => { setCookieSettingsOpen(true); }}>Manage</button><button className="cookie-accept" onClick={() => acceptCookies('accepted')}>Accept</button></div></div>}
     {cookieSettingsOpen && <div className="overlay cookie-overlay" onMouseDown={e => { if (e.target === e.currentTarget) setCookieSettingsOpen(false); }}><section className="cookie-modal" role="dialog" aria-modal="true" aria-label="Cookie preferences"><div className="drawer-head"><div><span className="eyebrow">PRIVACY SETTINGS</span><h2>Cookie preferences</h2></div><button className="icon-btn" onClick={() => setCookieSettingsOpen(false)} aria-label="Close cookie settings"><X/></button></div><p>Essential storage is used for basic site functions. Optional cookies remain disabled unless you choose them. No analytics or marketing vendor is currently loaded.</p><div className="cookie-setting-row"><span><b>Essential storage</b><small>Cart and preference memory · always on</small></span><span className="always-on">Always on</span></div><label className="cookie-setting-row"><span><b>Analytics cookies</b><small>Would help measure site usage after a provider is configured.</small></span><input type="checkbox" checked={analyticsCookies} onChange={e => setAnalyticsCookies(e.target.checked)}/></label><label className="cookie-setting-row"><span><b>Marketing cookies</b><small>Would support campaign measurement after a provider is configured.</small></span><input type="checkbox" checked={marketingCookies} onChange={e => setMarketingCookies(e.target.checked)}/></label><div className="cookie-modal-actions"><button className="button button-outline" onClick={() => { setAnalyticsCookies(false); setMarketingCookies(false); acceptCookies('rejected'); }}>Reject optional</button><button className="button button-dark" onClick={() => acceptCookies('custom')}>Save preferences</button></div></section></div>}
-  </main></Celebration>;
+  </main>;
 }
