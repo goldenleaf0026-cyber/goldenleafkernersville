@@ -1,4 +1,3 @@
-import { NewYear, Celebration } from '@/components/new-year';
 import Link from 'next/link';
 import Image from 'next/image';
 import { products, type Product } from '@/lib/products';
@@ -9,9 +8,8 @@ export const dynamic = 'force-dynamic';
 
 function UnavailableProduct() {
   return (
-    <Celebration><main className="detail-page-shell">
+    <main className="detail-page-shell">
       <div className="detail-site-header">
-        <NewYear part="header" />
         <Link className="detail-brand-link" href="/">
           <Image src="/golden-leaf-logo.png" width={170} height={82} alt="Golden Leaf logo" />
         </Link>
@@ -22,7 +20,7 @@ function UnavailableProduct() {
         <p>It may have been removed, deactivated, or the link may be out of date. Browse the live catalogue to see current products.</p>
         <Link className="button button-dark" href="/#shop">Back to Store <span>→</span></Link>
       </div>
-    </main></Celebration>
+    </main>
   );
 }
 
@@ -63,9 +61,8 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
     .slice(0, 3);
 
   return (
-    <Celebration><main className="detail-page-shell">
+    <main className="detail-page-shell">
       <div className="detail-site-header">
-        <NewYear part="header" />
         <Link className="detail-brand-link" href="/">
           <Image
             src="/golden-leaf-logo.png"
@@ -100,6 +97,6 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
         </div>
         <ProductDetail product={product} related={related} />
       </div>
-    </main></Celebration>
+    </main>
   );
 }
